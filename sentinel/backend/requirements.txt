@@ -4,7 +4,7 @@ uvicorn[standard]>=0.32.0
 pydantic>=2.9.0
 python-dotenv>=1.0.0
 
-# ── LLM gateway — Anthropic SDK pointed at Portkey AI Gateway ──────────────
+# Local Ollama via the Anthropic-compatible API
 anthropic>=0.50.0
 
 # ── Retrieval: TF-IDF fallback (active when HuggingFace is unreachable) ────

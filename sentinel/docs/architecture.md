@@ -1,3 +1,5 @@
+> Current setup: the LLM client uses local Ollama with `qwen2.5:3b`. Portkey references below describe the earlier design; see the Sentinel README for setup.
+
 # CaseMind Sentinel — Architecture
 
 **Police AI Investigation Platform**
