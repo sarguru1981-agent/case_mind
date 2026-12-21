@@ -1,3 +1,5 @@
+> Historical plan: the current LLM client uses local Ollama with `qwen2.5:3b`, not Portkey. See the Sentinel README for setup.
+
 # Part 4 — Implementation Plan
 
 **Article:** The Wrong Evidence That Made RAG Hallucinate

@@ -62,7 +62,7 @@ The grounding prompt instructs the LLM to answer only from the provided evidence
 api/routes.py
     → services/rag/retrieval.py          (retrieve evidence passages)
     → services/rag/prompting.py          (build grounded prompt)
-    → services/llm/client.py             (call LLM via Portkey)
+    → services/llm/client.py             (call LLM via local Ollama)
     → services/rag_hallucination/        (verify and score the response)
 ```
 

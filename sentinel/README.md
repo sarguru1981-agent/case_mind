@@ -61,13 +61,13 @@ sentinel/
 │   ├── models/           Pydantic request/response models
 │   ├── services/
 │   │   ├── rag/               RAG pipeline (retrieval + prompt builder)
-│   │   ├── llm/               LLM client boundary (Portkey AI Gateway)
+│   │   ├── llm/               LLM client boundary (local Ollama)
 │   │   ├── rag_hallucination/ Trust layer (guardrail, contradiction, fact-check, scoring)
 │   │   └── agentic_rag/       Agentic RAG — multi-hop archive investigation loop
 │   ├── tests/            Automated tests (32 agentic RAG tests)
 │   ├── main.py
 │   ├── requirements.txt
-│   └── .env.example      Copy to .env and fill in credentials — do not commit .env
+│   └── .env.example      Local AI setup notes — do not commit .env
 ├── frontend/             React + Vite — cinematic Investigation Console
 │   ├── src/              Production React components
 │   ├── scripts/          prebuild-vendor.mjs (restricted-machine support)
@@ -97,24 +97,15 @@ sentinel/
 
 ---
 
-## Environment Configuration
+## Local AI Setup
 
-Copy `.env.example` to `.env` and fill in your credentials:
+Install Ollama from https://ollama.com/download and start it. Download the local model:
 
+```bash
+ollama pull qwen2.5:3b
 ```
-cp sentinel/backend/.env.example sentinel/backend/.env
-```
 
-Required fields:
-
-| Variable | Purpose |
-|----------|---------|
-| `PORTKEY_API_KEY` | Portkey AI Gateway API key |
-| `PORTKEY_BASE_URL` | Gateway endpoint URL |
-| `PORTKEY_MODEL` | Model identifier string passed through the gateway |
-| `PORTKEY_PROVIDER` | Provider header value (`x-portkey-provider`) |
-
-**Never commit `.env`. It is gitignored. It must never contain real credentials in any tracked file.**
+CaseMind connects to Ollama at `http://127.0.0.1:11434` using `qwen2.5:3b`. No API key or paid gateway is required.
 
 ---
 
